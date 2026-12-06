@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: roomify-design
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: npm install --legacy-peer-deps && npm run build
+    startCommand: NODE_ENV=production npm start
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: CF_ACCOUNT_ID
+        sync: false
+      - key: CF_API_TOKEN
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: POLLINATIONS_API_KEY
+        sync: false
+      - key: HF_TOKEN
+        sync: false
