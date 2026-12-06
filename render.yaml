@@ -6,7 +6,7 @@ services:
     region: oregon
     branch: main
     buildCommand: npm install --legacy-peer-deps && npm run build
-    startCommand: NODE_ENV=production npm start
+    startCommand: npm start
     autoDeployTrigger: commit
     envVars:
       - key: NODE_ENV
